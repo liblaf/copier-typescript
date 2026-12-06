@@ -7,7 +7,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Changelog](https://github.com/conventional-changelog/conventional-changelog-config-spec/blob/master/versions/2.2.0/README.md),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.4.10](https://github.com/liblaf/copier-typescript/releases/tag/v0.4.10) - 2026-11-06
+## [v0.4.11](https://github.com/liblaf/copier-typescript/releases/tag/v0.4.11) - 2026-12-06
+
+### ⚙️ Continuous Integrations
+
+- **(deps)** update softprops/action-gh-release digest to 88b7839 (#232) - [49aaa56](https://github.com/liblaf/copier-typescript/commit/49aaa563da1934b8cd88861ea960a98101c67e8b) by [@renovate[bot]](https://github.com/apps/renovate)
+- **(deps)** update actions/setup-node digest to 8fccf15 (#234) - [e30671e](https://github.com/liblaf/copier-typescript/commit/e30671e2ab7ec78893320dde0841d43d4f6a5ab6) by [@renovate[bot]](https://github.com/apps/renovate)
+
+### ❤️ Contributors
+
+- [@renovate[bot]](https://github.com/apps/renovate)
+- [@liblaf-copier[bot]](https://github.com/apps/liblaf-copier)
+
+## [v0.4.10](https://github.com/liblaf/copier-typescript/releases/tag/v0.4.10) - 2026-11-08
 
 ### ⚙️ Continuous Integrations
 
@@ -15,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ❤️ Contributors
 
+- [@liblaf-release-please[bot]](https://github.com/apps/liblaf-release-please)
+- [@liblaf-copier[bot]](https://github.com/apps/liblaf-copier)
 - [@renovate[bot]](https://github.com/apps/renovate)
 
 ## [v0.4.9](https://github.com/liblaf/copier-typescript/releases/tag/v0.4.9) - 2026-11-01
