@@ -1,4 +1,3 @@
 {
-  "extends": "@liblaf/config/tsconfig",
-  "exclude": ["**/dist/", "**/node_modules/"]
+  "extends": "@tsconfig/bun/tsconfig.json"
 }

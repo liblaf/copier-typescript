@@ -1,0 +1,11 @@
+#:schema https://www.schemastore.org/bunfig.json
+
+[fmt]
+ignorePatterns = ["*.yaml", "*.yml"]
+jsdoc = true
+sortImports = true
+sortPackageJson = true
+
+[lint]
+typeAware = true
+typeCheck = true

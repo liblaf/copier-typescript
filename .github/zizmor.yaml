@@ -1,0 +1,8 @@
+# $schema: https://raw.githubusercontent.com/woodruffw/zizmor/main/support/zizmor.schema.json
+# ref: <https://docs.zizmor.sh/configuration/>
+
+rules:
+  unpinned-uses:
+    ignore:
+      - typescript-release.yaml
+      - typescript-test.yaml

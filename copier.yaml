@@ -2,75 +2,48 @@
 
 _answers_file: .config/copier/.copier-answers.typescript.yaml
 
-_external_data:
-  shared: "{{ answers_file_shared }}"
-
 _skip_if_exists:
-  - .gitignore
-  - .vscode/settings.json
-  - bunup.config.ts
-  - oxfmt.config.ts
-  - oxlint.config.ts
-  - package.json
-  - tsconfig.json
+  - /.gitignore
+  - /.vscode/settings.json
+  - /bunfig.toml
+  - /package.json
+  - /tsconfig.json
 
 _subdirectory: template
 
 _tasks:
-  - rm --force --verbose '.config/copier/tsconfig.build.json'
-  - rm --force --verbose '.config/linters/biome.jsonc'
-  - rm --force --verbose '.config/mise/conf.d/10-typescript.toml'
-  - rm --force --verbose '.github/copier/.copier-answers.typescript.yaml'
-  - rm --force --verbose '.github/linters/biome.jsonc'
-  - rm --force --verbose '.github/workflows/publish.yaml'
-  - rm --force --verbose '.github/workflows/release.yaml'
-  - rm --force --verbose '.github/workflows/shared-release.yaml'
-  - rm --force --verbose '.github/workflows/test.yaml'
-  - rm --force --verbose '.github/workflows/tsc.yaml'
-  - rm --force --verbose '.prettierignore'
-  - rm --force --verbose '.prettierrc.json'
-  - rm --force --verbose 'biome.jsonc'
-
-answers_file_shared:
-  type: str
-  default: .config/copier/.copier-answers.shared.yaml
+  - - bash
+    - "{{ _copier_conf.src_path }}/tasks/cleanup.sh"
+    - "{{ _copier_conf.answers_file }}"
+  - gh actions-lock --accept-moved --no-narrow --relock
 
 author_name:
   type: str
-  default: "{{ _external_data.shared.author_name }}"
-  when: false
+  help: Author name to show in package.json (e.g., Alex Chen)
 
 author_email:
   type: str
-  default: "{{ _external_data.shared.author_email }}"
-  when: false
-
-project_name:
-  type: str
-  default: "{{ _external_data.shared.project_name }}"
-  when: false
-
-project_name_slug:
-  type: str
-  default: "{{ _external_data.shared.project_name_slug }}"
-  when: false
-
-license:
-  type: str
-  default: "{{ _external_data.shared.license }}"
-  when: false
+  help: Public author email for package.json (e.g., alex@example.com)
 
 github_user:
   type: str
-  default: "{{ _external_data.shared.github_user }}"
-  when: false
+  help: GitHub user or organization that owns the repository (e.g., liblaf)
+
+project_name:
+  type: str
+  help: Project title used to suggest a slug (e.g., Fruit Basket)
+
+project_name_slug:
+  type: str
+  help: Short name used to suggest the repository and package names (e.g., fruit-basket)
+  default: "{{ project_name | lower | replace(' ', '-') }}"
 
 github_repo:
   type: str
-  default: "{{ _external_data.shared.github_repo }}"
-  when: false
+  help: GitHub repository name without the owner (e.g., fruit-basket)
+  default: "{{ project_name_slug }}"
 
 package_name:
   type: str
-  help: The name of the package.
+  help: npm package name, including the scope if any (e.g., @liblaf/fruit-basket)
   default: "@{{ github_user }}/{{ project_name_slug }}"
