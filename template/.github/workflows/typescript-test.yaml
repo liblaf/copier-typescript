@@ -33,12 +33,12 @@ jobs:
       - name: Install Dependencies
         run: bun install --frozen-lockfile
       - name: Build
-        run: bun pm pack --destination 'pack'
+        run: bun pm pack --destination './pack'
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
           name: pack
-          path: pack
+          path: ./pack
 
   test:
     name: Test
@@ -70,14 +70,16 @@ jobs:
           --coverage-reporter='lcov'
           --reporter='junit'
           --reporter-outfile='junit.xml'
-      - if: hashFiles('coverage/lcov.info')
+      - if: success() || failure()
         name: Upload Coverage
         uses: codecov/codecov-action@v7
         with:
+          handle_no_reports_found: true
           use_oidc: true
-      - if: hashFiles('junit.xml') && !cancelled()
+      - if: success() || failure()
         name: Upload Results
         uses: codecov/codecov-action@v7
         with:
+          handle_no_reports_found: true
           report_type: test_results
           use_oidc: true
